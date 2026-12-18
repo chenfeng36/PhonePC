@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e12">
+  <title>PhonePC</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="screen"></canvas>
+  <video id="video" playsinline muted autoplay></video>
+  <div id="surface"></div>
+  <div id="pointer" aria-hidden="true">
+    <svg viewBox="0 0 16 22"><path d="M0 0 L0 16 L4 12.4 L6.6 18.4 L9.2 17.2 L6.6 11.4 L11.8 11.4 Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  </div>
+
+  <header id="topbar">
+    <button id="status" class="pill">未连接</button>
+    <div class="segmented">
+      <button id="mode-watch" class="on">观看</button>
+      <button id="mode-control">操控</button>
+    </div>
+    <button id="btn-keys" title="快捷键">按键</button>
+    <button id="btn-kbd" title="键盘">键盘</button>
+    <button id="btn-quality" title="切换画质">高清</button>
+    <button id="btn-fullscreen" title="全屏">全屏</button>
+  </header>
+
+  <nav id="hotkeys"></nav>
+  <textarea id="kbd" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div id="toast"></div>
+  <pre id="stats"></pre>
+  <div id="bigclock"></div>
+
+  <div id="overlay">
+    <h1>PhonePC</h1>
+    <p id="overlay-text">正在连接电脑…</p>
+    <div id="overlay-extra"></div>
+    <button id="overlay-btn" class="primary">进入全屏</button>
+  </div>
+</div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhonePC 电脑端</title>
+  <link rel="stylesheet" href="/static/pc.css">
+</head>
+<body>
+<main>
+  <h1>PhonePC</h1>
+  <section class="pair">
+    <div id="qrs" class="qrs"></div>
+    <div>
+      <p class="lead">手机连上本机热点，用浏览器扫码配对。</p>
+      <p id="entry-url" class="url"></p>
+      <p class="muted">配对一次后手机会记住这台电脑，之后直接打开页面即可。</p>
+      <h2>固定地址</h2>
+      <p class="muted">手机热点每次都可能换网段，上面的数字地址会跟着变；用电脑名字的地址不会变。它走加密连接，手机需要先<a href="/ca.crt">安装一次证书</a>，装好后还能把页面“添加到主屏幕”当应用用。</p>
+      <p id="secure-urls" class="url"></p>
+    </div>
+  </section>
+  <section id="warnings"></section>
+  <section id="usb" class="hidden">
+    <h2>USB 直连</h2>
+    <div class="pair">
+      <div id="usb-qr" class="qr"></div>
+      <div>
+        <p class="lead">手机用数据线连着这台电脑时，扫这个码。</p>
+        <p id="usb-url" class="url"></p>
+        <p class="muted">走数据线，不经过热点：不用放行防火墙，也不用装证书，直接就是低延迟模式。</p>
+      </div>
+    </div>
+    <p id="usb-note" class="note"></p>
+  </section>
+  <section>
+    <h2>已连接的手机</h2>
+    <table id="clients">
+      <thead><tr><th>设备</th><th>地址</th><th>连接</th><th>模式</th><th>画质</th><th>帧率</th><th>码率</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="clients-empty" class="muted empty">还没有手机连接。</p>
+  </section>
+  <section id="dryrun" class="hidden">
+    <h2>试运行记录</h2>
+    <p class="muted">最近 30 条手机发来的输入，没有执行。</p>
+    <pre id="dryrun-events"></pre>
+  </section>
+  <section>
+    <h2>设置</h2>
+    <label><input type="checkbox" id="allow"> 允许手机操控这台电脑</label>
+    <p>
+      <button id="btn-firewall">放行防火墙</button>
+      <button id="btn-disconnect">断开全部</button>
+      <button id="btn-quit">退出</button>
+    </p>
+    <p id="firewall-result"></p>
+  </section>
+  <section>
+    <h2>已配对的设备</h2>
+    <ul id="devices"></ul>
+    <p class="muted empty">还没有配对过的设备。</p>
+  </section>
+</main>
+<script type="module" src="/static/pc.js"></script>
+</body>
+</html>

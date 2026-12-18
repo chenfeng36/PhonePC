@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #06080a;
+  color: #e6ebf0;
+  font: 14px/1.4 system-ui, "Microsoft YaHei", sans-serif;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+/* portrait phone and no way to lock orientation: lay the whole app out sideways */
+#app.rotate {
+  inset: auto;
+  top: 0;
+  left: 100vw;
+  width: 100vh;
+  height: 100vw;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+
+#screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Without WebCodecs (a page opened over plain http) the picture is a video element fed by Media Source */
+#video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #000;
+  pointer-events: none;
+  display: none;
+}
+
+#app.mse #video {
+  display: block;
+}
+
+#app.mse #screen {
+  display: none;
+}
+
+/* The pointer the phone draws itself; its position arrives from the PC, not from the video */
+#pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 27px;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.65));
+}
+
+#pointer.show {
+  display: block;
+}
+
+#pointer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* inset from the edges so Android's back and home gestures are not triggered by trackpad swipes */
+#surface {
+  position: absolute;
+  top: 0;
+  bottom: 14px;
+  left: 22px;
+  right: 22px;
+  touch-action: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: rgba(27, 32, 39, 0.82);
+  border: 1px solid #2b333d;
+  border-radius: 10px;
+  padding: 6px 11px;
+  touch-action: manipulation;
+}
+
+button.on, button.active {
+  background: #2f6fed;
+  border-color: #5b8ff5;
+}
+
+button.primary {
+  background: #2f6fed;
+  border-color: #5b8ff5;
+  font-size: 17px;
+  padding: 12px 34px;
+}
+
+#topbar {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 4;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+#topbar.watch .control-only {
+  display: none;
+}
+
+#status {
+  min-width: 76px;
+}
+
+#status.ok { color: #6ee7a8; }
+#status.bad { color: #ff8a80; }
+
+.segmented {
+  display: flex;
+  border: 1px solid #2b333d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(27, 32, 39, 0.82);
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 6px 13px;
+}
+
+#hotkeys {
+  position: absolute;
+  top: 50px;
+  right: 30px;
+  bottom: 26px;
+  width: 184px;
+  display: none;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  padding: 6px;
+  overflow-y: auto;
+  z-index: 3;
+  background: rgba(11, 14, 18, 0.82);
+  border: 1px solid #2b333d;
+  border-radius: 12px;
+  touch-action: pan-y;
+}
+
+#hotkeys.open {
+  display: flex;
+}
+
+#hotkeys h3 {
+  flex: 0 0 100%;
+  margin: 6px 2px 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8b96a5;
+}
+
+#hotkeys button {
+  flex: 1 1 calc(33.33% - 4px);
+  min-width: 0;
+  padding: 7px 2px;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* keeps the on-screen keyboard alive without being seen */
+#kbd {
+  position: absolute;
+  left: 40px;
+  bottom: 24px;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0.01;
+  font-size: 16px;
+  z-index: 0;
+  pointer-events: none; /* focus comes from the keyboard button, never from a stray touch */
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  max-width: 70%;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(11, 14, 18, 0.9);
+  border: 1px solid #2b333d;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+#stats {
+  position: absolute;
+  left: 30px;
+  top: 8px;
+  margin: 0;
+  font: 12px/1.4 Consolas, monospace;
+  color: #9fe8b5;
+  text-shadow: 0 0 3px #000;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+}
+
+#stats.show {
+  display: block;
+}
+
+/* the PC's clock while the readout is on: appears in the captured picture, so it measures the true delay */
+#bigclock {
+  position: absolute;
+  left: 34px;
+  bottom: 40px;
+  font: bold 92px/1 Consolas, monospace;
+  color: #6ee7a8;
+  text-shadow: 0 0 6px #000;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+}
+
+#bigclock.show {
+  display: block;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(6, 8, 10, 0.86);
+  z-index: 5;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#overlay h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+#overlay p {
+  margin: 0;
+  color: #b6c0cc;
+}
+
+#overlay-extra {
+  max-width: 460px;
+  font-size: 13px;
+  color: #b6c0cc;
+  text-align: left;
+}
+
+#overlay-extra:empty {
+  display: none;
+}
+
+#overlay-extra ol {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+#overlay-extra a {
+  color: #8ab4ff;
+}
+
+#overlay-extra button {
+  margin-top: 8px;
+}

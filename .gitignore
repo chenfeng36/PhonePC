@@ -1,0 +1,13 @@
+# 运行时生成：证书、私钥、配对记录
+data/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地调试截图
+.screenshots/
+
+# 第三方二进制（体积超过 GitHub 限制，需自行下载，见 README）
+tools/ffmpeg/
+*.tmp
